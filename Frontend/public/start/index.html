@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online booking page in 7 days — fixed price, no calls</title>
+  <meta name="description" content="I build a small online booking page for local businesses: pick a slot, pay a deposit, get an instant confirmation. Fixed price US$350, live in 7 days, everything in writing." />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #0c111b;
+      color: #e8f1ff;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 780px; margin: 0 auto; padding: 48px 22px 80px; }
+    h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+    h2 { font-size: 21px; margin: 42px 0 10px; }
+    h3 { font-size: 15px; margin: 0 0 4px; }
+    p { color: #a9bad4; margin: 0 0 12px; }
+    .tag {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: #16301f; color: #7ee2a8; font-size: 13px; font-weight: 600;
+    }
+    .card {
+      background: #131c2b; border: 1px solid #26354d; border-radius: 14px;
+      padding: 20px 22px; margin: 16px 0;
+    }
+    .price { font-size: 34px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .price small { display: block; font-size: 13px; font-weight: 500; color: #8fa3c0; margin-top: 4px; }
+    ul { padding-left: 20px; color: #c7d5e8; margin: 8px 0; }
+    li { margin: 5px 0; }
+    a.btn {
+      display: inline-block; margin-top: 10px; padding: 13px 22px;
+      background: #2f7d4f; color: white; text-decoration: none;
+      border-radius: 10px; font-weight: 700;
+    }
+    a.btn.secondary { background: transparent; border: 1px solid #3a4a63; margin-left: 8px; }
+    a { color: #7ee2a8; }
+    .demos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 620px) { .demos { grid-template-columns: 1fr; } }
+    .demo-link { display: block; text-decoration: none; color: inherit; }
+    .demo-link .card { margin: 0; transition: border-color .15s ease, transform .15s ease; }
+    .demo-link:hover .card { border-color: #3f6b8f; transform: translateY(-2px); }
+    .demo-link span { color: #7ee2a8; font-size: 13px; font-weight: 600; }
+    footer { margin-top: 56px; font-size: 13px; color: #6f829f; border-top: 1px solid #1d2839; padding-top: 18px; }
+    .kicker { color: #8fa3c0; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <span class="tag">Fixed price · 7 days · No calls</span>
+  <h1>Your customers can book online by this time next week.</h1>
+  <p>
+    I build a small booking page for local businesses: the customer picks a service,
+    chooses a free time, pays a deposit, and gets an instant confirmation. You get one
+    clean calendar instead of phone tag and after-hours messages.
+  </p>
+
+  <a class="btn" href="mailto:lucasjuancruzmartinez9@gmail.com?subject=Booking%20page%20for%20my%20business&body=Hi%20Lucas%20%E2%80%94%20I%20saw%20your%20booking%20page%20idea.%20My%20business%3A%20">Start — email me</a>
+  <a class="btn secondary" href="#demos">See the demos</a>
+
+  <h2 id="demos">Two live examples</h2>
+  <p class="kicker">Both are real, working pages. Nothing is charged in the demos.</p>
+  <div class="demos">
+    <a class="demo-link" href="/demo/">
+      <div class="card">
+        <h3>Cleaning company</h3>
+        <p style="margin-bottom:8px">Service, day, time, home address, 20% deposit.</p>
+        <span>Open the demo →</span>
+      </div>
+    </a>
+    <a class="demo-link" href="/demo/tattoo/">
+      <div class="card">
+        <h3>Tattoo studio</h3>
+        <p style="margin-bottom:8px">Session, artist, slot, deposit before the date is held.</p>
+        <span>Open the demo →</span>
+      </div>
+    </a>
+  </div>
+
+  <h2>What you get</h2>
+  <div class="card">
+    <ul>
+      <li>A booking page that matches your brand and works on a phone.</li>
+      <li>Online deposit (card or PayPal) before the slot is confirmed.</li>
+      <li>Automatic confirmation email and a reminder before the appointment.</li>
+      <li>One admin list: bookings, cancellations, prices, no double bookings.</li>
+      <li>Deployed and live. 7 days of free fixes after delivery.</li>
+    </ul>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Day 1:</strong> you send your services, prices, hours and logo. That's it.</li>
+      <li><strong>Days 2–5:</strong> I build it and show you a preview link.</li>
+      <li><strong>Day 6:</strong> you review it in writing, I fix what you list.</li>
+      <li><strong>Day 7:</strong> live on your domain, handed over with a 60-second video.</li>
+    </ul>
+  </div>
+
+  <h2>Price</h2>
+  <div class="card">
+    <div class="price">US$350 <small>50% to start, 50% when it's live. No monthly fee.</small></div>
+    <p style="margin-top:12px">
+      For more than three services, staff calendars or multi-location booking, it's US$600.
+      If you want changes later, US$99/month covers hosting, edits and small new features.
+    </p>
+  </div>
+
+  <h2>Why no calls</h2>
+  <div class="card">
+    <p style="margin:0">
+      Everything happens in writing: email, WhatsApp text or a shared document. You get a
+      short written update every day, so you always know where the work is. No meetings,
+      no Zoom, no phone tag.
+    </p>
+  </div>
+
+  <h2>Questions people ask</h2>
+  <div class="card">
+    <h3>Do I need to know anything technical?</h3>
+    <p>No. You send the information, I do the rest. You only click the preview link and reply.</p>
+    <h3>What if I don't like it?</h3>
+    <p>You see the preview before paying the second half. If it isn't what we agreed, you don't pay the rest.</p>
+    <h3>Can it take payments in my country?</h3>
+    <p>Yes — card through Stripe, or PayPal and Mercado Pago where they work better.</p>
+    <h3>How do I start?</h3>
+    <p>Email me what your business does and what people book. I'll reply with the exact plan.</p>
+  </div>
+
+  <footer>
+    Built by Lucas Cruz · <a href="mailto:lucasjuancruzmartinez9@gmail.com">lucasjuancruzmartinez9@gmail.com</a><br />
+    I work async and reply within 24 hours. Portfolio: <a href="https://canchas-app-mu.vercel.app">canchas-app-mu.vercel.app</a>
+  </footer>
+</main>
+</body>
+</html>
