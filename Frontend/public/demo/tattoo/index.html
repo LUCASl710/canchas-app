@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blackline Tattoo — Request a session and lock your date</title>
+<meta name="description" content="Sample online booking page for a tattoo studio: pick the session, choose an artist and a time, pay the deposit." />
+<style>
+  :root {
+    --ink: #0b0b0c;
+    --panel: #141416;
+    --panel-2: #1b1b1e;
+    --line: #2a2a2f;
+    --text: #f2f1ee;
+    --muted: #9a9aa2;
+    --accent: #e8c07d;
+    --accent-ink: #1a1408;
+    --ok: #7fdca4;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ink); }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text); line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  .demo-bar {
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 13px; font-weight: 600; text-align: center; padding: 8px 16px;
+  }
+  header.site { border-bottom: 1px solid var(--line); }
+  .site-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: 14px; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--accent);
+    display: grid; place-items: center; color: var(--accent); font-size: 15px;
+  }
+  .site-meta { display: flex; gap: 20px; font-size: 13px; color: var(--muted); align-items: center; }
+  .site-meta a { text-decoration: none; font-weight: 600; }
+  @media (max-width: 680px) { .site-meta .hide-sm { display: none; } }
+
+  .hero { padding: 52px 0 10px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--muted); border-radius: 999px;
+    padding: 6px 13px; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase;
+  }
+  h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.02; letter-spacing: -.03em; margin: 20px 0 12px; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 17px; max-width: 600px; margin: 0; }
+  .trust { display: flex; flex-wrap: wrap; gap: 22px; margin: 22px 0 0; font-size: 13.5px; color: var(--muted); }
+  .trust b { color: var(--text); font-weight: 700; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 34px 0 18px; }
+  .step {
+    border: 1px solid var(--line); background: var(--panel); border-radius: 12px;
+    padding: 11px 12px; font-size: 12.5px; color: var(--muted); font-weight: 600;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .step .num { width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); font-size: 11px; flex: none; }
+  .step.active { border-color: #4a3d24; background: #1c1710; color: var(--text); }
+  .step.active .num { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  @media (max-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+
+  .grid { display: grid; grid-template-columns: 1.3fr .85fr; gap: 20px; align-items: start; padding-bottom: 70px; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+  .card-pad { padding: 22px; }
+  h2 { font-size: 17px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .hint { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
+
+  .opts { display: grid; gap: 9px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px;
+    padding: 13px 14px; cursor: pointer; color: var(--text); font: inherit; transition: .14s ease;
+  }
+  .opt:hover { border-color: #453c2b; }
+  .opt[aria-pressed="true"] { border-color: var(--accent); background: #1d1810; }
+  .opt .name { font-weight: 650; font-size: 14.5px; }
+  .opt .desc { color: var(--muted); font-size: 12.5px; }
+  .opt .price { margin-left: auto; font-weight: 750; white-space: nowrap; font-size: 15px; }
+  .opt .price small { display: block; font-weight: 500; color: var(--muted); font-size: 10.5px; text-align: right; letter-spacing: .02em; }
+
+  .artists { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .artist {
+    border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 12px;
+    padding: 12px 8px; text-align: center; cursor: pointer; color: var(--text); font: inherit; transition: .14s ease;
+  }
+  .artist:hover { border-color: #453c2b; }
+  .artist[aria-pressed="true"] { border-color: var(--accent); background: #1d1810; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 7px;
+    background: linear-gradient(140deg, #2c2c33, #17171a); border: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 15px; color: var(--accent);
+  }
+  .artist .an { font-size: 12.5px; font-weight: 650; }
+  .artist .st { font-size: 10.5px; color: var(--muted); }
+  @media (max-width: 560px) { .artists { grid-template-columns: repeat(2, 1fr); } }
+
+  .label { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); margin: 22px 0 9px; }
+  .dates { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .date {
+    border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px;
+    padding: 8px 3px; cursor: pointer; color: var(--text); font: inherit; text-align: center; transition: .12s ease;
+  }
+  .date:hover:not(:disabled) { border-color: #453c2b; }
+  .date .dow { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .date .dom { font-size: 15.5px; font-weight: 750; }
+  .date[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  .date[aria-pressed="true"] .dow { color: #4a3c1d; }
+  .date:disabled { opacity: .28; cursor: not-allowed; }
+
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 7px; }
+  .slot {
+    border: 1.5px solid var(--line); background: var(--panel-2); border-radius: 10px;
+    padding: 9px 5px; font: inherit; font-size: 13.5px; font-weight: 650; color: var(--text);
+    cursor: pointer; transition: .12s ease;
+  }
+  .slot:hover:not(:disabled) { border-color: #453c2b; }
+  .slot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  .slot:disabled { opacity: .25; cursor: not-allowed; text-decoration: line-through; }
+
+  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .inputs .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .inputs { grid-template-columns: 1fr; } }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px;
+    font: inherit; font-size: 14.5px; color: var(--text); background: #0f0f11; outline: none;
+  }
+  input::placeholder, textarea::placeholder { color: #6a6a72; }
+  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,192,125,.12); }
+  textarea { min-height: 82px; resize: vertical; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    border: 0; border-radius: 12px; padding: 15px 18px; margin-top: 20px;
+    background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 800; font-size: 15.5px;
+    cursor: pointer; transition: .15s ease; letter-spacing: .01em;
+  }
+  .btn:hover { background: #f2cf94; }
+  .btn:disabled { background: #2b2b30; color: #6a6a72; cursor: not-allowed; }
+  .fine { color: var(--muted); font-size: 12px; text-align: center; margin: 10px 0 0; }
+
+  .summary { position: sticky; top: 20px; }
+  .sum-line { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 6px 0; }
+  .sum-line span:first-child { color: var(--muted); }
+  .sum-div { border-top: 1px dashed var(--line); margin: 10px 0; }
+  .sum-total { font-size: 17px; font-weight: 800; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: #1d1810; border: 1px solid #4a3d24; color: var(--accent); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+  .empty { color: var(--muted); font-size: 13.5px; }
+  .note { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+
+  .confirm { display: none; padding: 56px 0 80px; }
+  .confirm.show { display: block; }
+  .confirm-card { max-width: 560px; margin: 0 auto; text-align: center; }
+  .check { width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 16px; background: #14251b; border: 1px solid #2f5a41; color: var(--ok); display: grid; place-items: center; font-size: 30px; }
+  .ref { display: inline-block; margin: 10px 0 6px; padding: 9px 15px; border-radius: 10px; background: var(--panel-2); border: 1px dashed #4a3d24; color: var(--accent); font-weight: 800; letter-spacing: .1em; }
+  footer.site { border-top: 1px solid var(--line); padding: 22px 0 44px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Sample booking page — built as a working example. Nothing is charged and no real booking is made.</div>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <div class="logo"><span class="logo-mark">✦</span> Blackline Tattoo</div>
+    <div class="site-meta">
+      <span class="hide-sm">Austin, TX</span>
+      <span class="hide-sm">Tue–Sat · 12–8pm</span>
+      <a href="#book">Book a session</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="book">
+    <span class="eyebrow">● Booking open · deposit holds your date</span>
+    <h1>Request your session.<br /><em>Lock the date tonight.</em></h1>
+    <p class="sub">Pick the session length, choose an artist and a time, and send your idea. The deposit is paid online, so the slot is yours before you go to bed — no waiting for an email back.</p>
+    <div class="trust">
+      <div><b>4.9★</b> · 380+ reviews</div>
+      <div><b>Licensed</b> &amp; health-inspected</div>
+      <div><b>Deposit</b> applied to your final price</div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="steps" id="steps">
+      <div class="step active" data-step="1"><span class="num">1</span> Session</div>
+      <div class="step" data-step="2"><span class="num">2</span> Artist</div>
+      <div class="step" data-step="3"><span class="num">3</span> Date &amp; time</div>
+      <div class="step" data-step="4"><span class="num">4</span> Deposit</div>
+    </div>
+  </div>
+
+  <section class="wrap grid" id="booking">
+    <div class="card card-pad">
+      <h2>1. What are you booking?</h2>
+      <p class="hint">Most first tattoos are a 2-hour session. Larger pieces start with a consultation.</p>
+      <div class="opts" id="services"></div>
+
+      <span class="label">2. Choose an artist</span>
+      <div class="artists" id="artists"></div>
+
+      <span class="label">3. Choose a day</span>
+      <div class="dates" id="dates"></div>
+
+      <span class="label">4. Choose a time</span>
+      <div class="slots" id="slots"></div>
+
+      <span class="label">5. Your details</span>
+      <div class="inputs">
+        <input type="text" id="name" placeholder="Full name" autocomplete="name" />
+        <input type="email" id="email" placeholder="Email for the confirmation" autocomplete="email" />
+        <input type="text" class="full" id="idea" placeholder="What do you want, and where? Size and placement help (optional)" />
+        <textarea class="full" id="notes" placeholder="References, colour or black & grey, cover-up, anything else (optional)"></textarea>
+      </div>
+
+      <button class="btn" id="submit" disabled>Pay US$100 deposit &amp; lock the date</button>
+      <p class="fine">Demo page: nothing is charged and no data leaves this page.</p>
+    </div>
+
+    <aside class="summary">
+      <div class="card card-pad">
+        <h2 style="margin-bottom:14px">Your session</h2>
+        <div id="summaryBody"><p class="empty">Pick a session, an artist, a day and a time to see the total.</p></div>
+        <div class="note">The deposit comes off the final price. Free to reschedule up to 48h before.</div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="confirm wrap" id="confirm">
+    <div class="card card-pad confirm-card">
+      <div class="check">✓</div>
+      <h2 style="font-size:24px">Date locked.</h2>
+      <p class="hint" style="margin-top:6px">A confirmation and the studio address would land in your inbox right now.</p>
+      <div class="ref" id="ref">BL-0000</div>
+      <div id="confirmDetails" style="text-align:left;margin-top:18px"></div>
+      <p style="margin-top:20px"><a href="./" onclick="location.reload();return false;">Book another session</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 Blackline Tattoo · Sample site</div>
+    <div>Demo built by Lucas Cruz · <a href="../">cleaning company version</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var services = [
+    { id: 'small', name: 'Small piece', desc: 'Up to 2 hours · flash or simple custom', price: 260, deposit: 100 },
+    { id: 'half', name: 'Half-day session', desc: '4 hours · custom design included', price: 620, deposit: 150 },
+    { id: 'full', name: 'Full-day session', desc: '7 hours · large scale work', price: 1150, deposit: 250 },
+    { id: 'consult', name: 'Consultation', desc: '30 min · plan the piece, no needle', price: 0, deposit: 0 }
+  ];
+  var artists = [
+    { id: 'mara', name: 'Mara', style: 'Fine line', icon: '✎' },
+    { id: 'dee', name: 'Dee', style: 'Blackwork', icon: '◈' },
+    { id: 'sol', name: 'Sol', style: 'Colour', icon: '✺' },
+    { id: 'any', name: 'Anyone', style: 'Match me', icon: '?' }
+  ];
+  var times = ['12:00', '1:30', '3:00', '4:30', '6:00'];
+  var state = { service: null, artist: null, date: null, time: null };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var elServices = $('services'), elArtists = $('artists'), elDates = $('dates'),
+      elSlots = $('slots'), elSummary = $('summaryBody'), elSubmit = $('submit');
+
+  services.forEach(function (s) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span><span class="name">' + s.name + '</span><br><span class="desc">' + s.desc + '</span></span>' +
+      '<span class="price">' + (s.price ? '$' + s.price : 'Free') + '<small>' + (s.deposit ? '$' + s.deposit + ' deposit' : 'no deposit') + '</small></span>';
+    b.addEventListener('click', function () {
+      state.service = s;
+      [].forEach.call(elServices.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      render();
+    });
+    elServices.appendChild(b);
+  });
+
+  artists.forEach(function (a) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'artist'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<div class="avatar">' + a.icon + '</div><div class="an">' + a.name + '</div><div class="st">' + a.style + '</div>';
+    b.addEventListener('click', function () {
+      state.artist = a;
+      [].forEach.call(elArtists.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      render();
+    });
+    elArtists.appendChild(b);
+  });
+
+  var today = new Date();
+  var dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  for (var i = 1; i <= 14; i++) {
+    (function (offset) {
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'date'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<div class="dow">' + dows[d.getDay()] + '</div><div class="dom">' + d.getDate() + '</div>';
+      if (d.getDay() === 0 || d.getDay() === 1) { b.disabled = true; b.title = 'Closed Sun & Mon'; }
+      b.addEventListener('click', function () {
+        state.date = d; state.time = null;
+        [].forEach.call(elDates.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        buildSlots(); render();
+      });
+      elDates.appendChild(b);
+    })(i);
+  }
+
+  function buildSlots() {
+    elSlots.innerHTML = '';
+    times.forEach(function (t, idx) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'slot'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
+      var taken = state.date && (state.date.getDate() + idx) % 4 === 0;
+      if (taken) { b.disabled = true; b.title = 'Already booked'; }
+      b.addEventListener('click', function () {
+        state.time = t;
+        [].forEach.call(elSlots.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        render();
+      });
+      elSlots.appendChild(b);
+    });
+  }
+  buildSlots();
+
+  function fmtDate(d) {
+    if (!d) return '—';
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  function render() {
+    var s = state.service, dep = s ? s.deposit : 0;
+    var rows = [];
+    rows.push('<div class="sum-line"><span>Session</span><span>' + (s ? s.name : '—') + '</span></div>');
+    rows.push('<div class="sum-line"><span>Artist</span><span>' + (state.artist ? state.artist.name : '—') + '</span></div>');
+    rows.push('<div class="sum-line"><span>Date</span><span>' + fmtDate(state.date) + '</span></div>');
+    rows.push('<div class="sum-line"><span>Time</span><span>' + (state.time || '—') + '</span></div>');
+    rows.push('<div class="sum-div"></div>');
+    if (s && s.price) {
+      rows.push('<div class="sum-line"><span>Starting price</span><span>$' + s.price + '</span></div>');
+      rows.push('<div class="sum-line"><span>Deposit today</span><span>$' + dep + '</span></div>');
+      rows.push('<div class="sum-line sum-total"><span>Balance at the studio</span><span>$' + (s.price - dep) + '</span></div>');
+    } else {
+      rows.push('<div class="sum-line sum-total"><span>No payment today</span><span>$0</span></div>');
+    }
+    rows.push('<div style="margin-top:12px"><span class="badge">🔒 Card · instant confirmation</span></div>');
+    elSummary.innerHTML = rows.join('');
+
+    var stage = !state.service ? 1 : (!state.artist ? 2 : (!state.date || !state.time ? 3 : 4));
+    [].forEach.call(document.querySelectorAll('.step'), function (st) {
+      st.classList.toggle('active', Number(st.getAttribute('data-step')) === stage);
+    });
+
+    var ready = state.service && state.artist && state.date && state.time;
+    elSubmit.disabled = !ready;
+    elSubmit.textContent = (state.service && state.service.deposit)
+      ? 'Pay $' + state.service.deposit + ' deposit & lock the date'
+      : 'Request the consultation';
+  }
+
+  elSubmit.addEventListener('click', function () {
+    var s = state.service, d = new Date();
+    var ref = 'BL-' + String(1000 + Math.floor(Math.random() * 9000));
+    $('ref').textContent = ref;
+    $('confirmDetails').innerHTML =
+      '<div class="sum-line"><span>Session</span><span>' + s.name + '</span></div>' +
+      '<div class="sum-line"><span>Artist</span><span>' + state.artist.name + '</span></div>' +
+      '<div class="sum-line"><span>When</span><span>' + fmtDate(state.date) + ' · ' + state.time + '</span></div>' +
+      '<div class="sum-line"><span>Name</span><span>' + ($('name').value || '—') + '</span></div>' +
+      '<div class="sum-div"></div>' +
+      '<div class="sum-line"><span>Deposit paid</span><span>$' + s.deposit + '</span></div>' +
+      '<div class="sum-line"><span>Balance at the studio</span><span>$' + (s.price - s.deposit) + '</span></div>';
+    $('booking').style.display = 'none';
+    $('steps').style.display = 'none';
+    $('confirm').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
