@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="widget.css">
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+    background: #0a1018;
+    color: #e8f1ff;
+  }
+  .wall {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(900px 600px at 22% 18%, #17324a 0%, #17324a00 70%),
+      radial-gradient(760px 520px at 86% 78%, #1c3b2d 0%, #1c3b2d00 72%),
+      linear-gradient(160deg, #0c1524 0%, #070c14 100%);
+  }
+  .wall::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 60% at 50% 40%, #000 0%, transparent 100%);
+  }
+
+  .browser {
+    position: absolute;
+    left: 84px; top: 62px;
+    width: 812px; height: 540px;
+    border-radius: 14px;
+    background: #0e1622;
+    border: 1px solid #24324a;
+    box-shadow: 0 40px 90px #000b;
+    overflow: hidden;
+  }
+  .chrome {
+    height: 38px;
+    background: #131c2a;
+    border-bottom: 1px solid #1e2a3e;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 14px;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: #3a4a63; display: block; }
+  .dots i:first-child { background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
+  .url {
+    margin-left: 10px;
+    flex: 1;
+    height: 22px;
+    border-radius: 6px;
+    background: #0a1220;
+    border: 1px solid #1e2a3e;
+    color: #6f84a1;
+    font-size: 11px;
+    display: flex; align-items: center;
+    padding: 0 10px;
+  }
+  .page { padding: 34px 42px; }
+  .page .kicker {
+    font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    color: #6ee7a8; margin-bottom: 10px;
+  }
+  .page h2 { margin: 0; font-size: 27px; letter-spacing: -.4px; }
+  .page p.sub { margin: 8px 0 0; font-size: 13px; color: #8ba1bd; }
+  .rule { height: 1px; background: #1c2739; margin: 24px 0; }
+  .slots { display: flex; gap: 10px; flex-wrap: wrap; max-width: 520px; }
+  .slot {
+    font-size: 12px;
+    color: #c7d6ea;
+    border: 1px solid #2a3a53;
+    background: #141f2f;
+    border-radius: 8px;
+    padding: 9px 14px;
+  }
+  .slot.sel { border-color: #2f7d4f; background: #2f7d4f2e; color: #b7f5d0; }
+  .cta {
+    margin-top: 22px;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    background: #2f7d4f;
+    color: #fff;
+    border-radius: 8px;
+    padding: 11px 20px;
+  }
+  .ghost { height: 10px; border-radius: 5px; background: #17222f; margin-top: 12px; }
+  .ghost.w1 { width: 62%; }
+  .ghost.w2 { width: 44%; }
+
+  .widget-zone {
+    position: absolute;
+    right: 108px; top: 128px;
+    --s: 1.0;
+  }
+  .pin-tag {
+    position: absolute;
+    right: 104px; top: 84px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: #a7f3c6;
+    background: #2f7d4f2e;
+    border: 1px solid #2f7d4f;
+    border-radius: 999px;
+    padding: 5px 11px;
+    white-space: nowrap;
+  }
+  .arrow {
+    position: absolute;
+    right: 214px; top: 116px;
+    width: 1px; height: 26px;
+    background: linear-gradient(#2f7d4f00, #2f7d4f);
+  }
+
+  .taskbar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 52px;
+    background: #0b1119ee;
+    border-top: 1px solid #1c2739;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .taskbar i {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: #223148;
+    display: block;
+  }
+  .taskbar i:nth-child(2) { background: #2f7d4f; }
+
+  .caption {
+    position: absolute;
+    left: 84px; bottom: 84px;
+    font-size: 19px;
+    color: #a9bdd8;
+    letter-spacing: -.2px;
+  }
+  .caption b { color: #e8f1ff; }
+</style>
+</head>
+<body>
+  <div class="wall"></div>
+
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url">studio-north.com/book</div>
+    </div>
+    <div class="page">
+      <div class="kicker">Booking</div>
+      <h2>Pick a time that works</h2>
+      <p class="sub">Studio North · 30 min session · no deposit</p>
+      <div class="rule"></div>
+      <div class="slots">
+        <div class="slot">Tue 14:00</div>
+        <div class="slot sel">Tue 15:30</div>
+        <div class="slot">Wed 11:00</div>
+        <div class="slot">Wed 16:00</div>
+        <div class="slot">Thu 09:30</div>
+      </div>
+      <div class="cta">Confirm booking</div>
+      <div class="ghost w1"></div>
+      <div class="ghost w2"></div>
+    </div>
+  </div>
+
+  <div class="pin-tag">always on top</div>
+  <div class="arrow"></div>
+
+  <div class="widget-zone">
+    <div class="w-scene-wrap">
+      <div class="widget">
+        <header class="titlebar">
+          <span class="grip">•••</span>
+          <button class="icon close">×</button>
+        </header>
+        <div class="scene">
+          <span class="keeper">🧤</span>
+          <span class="ball">⚽</span>
+          <span class="ground"></span>
+        </div>
+        <div class="timer">18:12</div>
+        <div class="tabs">
+          <button class="active">Focus 25</button>
+          <button>Break 5</button>
+        </div>
+        <div class="controls">
+          <button>❚❚</button>
+          <button>↺</button>
+          <button class="on">📌</button>
+        </div>
+        <footer>PitchBuddy · v1.0</footer>
+      </div>
+    </div>
+  </div>
+
+  <div class="taskbar"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="caption">Pin it over <b>anything</b> — it never takes focus.</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* Shared mock of the real PitchBuddy widget (232x300) */
+* { box-sizing: border-box; }
+
+.w-scene-wrap {
+  transform: scale(var(--s, 1));
+  transform-origin: center center;
+}
+
+.widget {
+  width: 232px;
+  height: 300px;
+  padding: 8px 10px 6px;
+  border-radius: 16px;
+  background: #101826f2;
+  border: 1px solid #ffffff14;
+  color: #e8f1ff;
+  box-shadow: 0 26px 60px #000a, 0 2px 0 #ffffff0f inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.widget .titlebar {
+  width: 100%;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0.65;
+}
+
+.widget .grip {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.widget .icon {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 3px;
+  font-family: inherit;
+}
+
+.widget .scene {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.widget .keeper {
+  font-size: 54px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 4px #0006);
+  transform: scaleX(-1);
+}
+
+.widget .ball {
+  position: absolute;
+  left: 22px;
+  bottom: 10px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.widget .ground {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background: #2f7d4f88;
+}
+
+.widget .timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.widget .tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.widget .tabs button {
+  border: 1px solid #3a4a63;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  background: transparent;
+  color: #9fb2cc;
+  font-family: inherit;
+}
+
+.widget .tabs button.active {
+  background: #2f7d4f;
+  border-color: #2f7d4f;
+  color: #fff;
+}
+
+.widget .controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 9px;
+}
+
+.widget .controls button {
+  width: 34px;
+  height: 30px;
+  border: 1px solid #3a4a63;
+  border-radius: 9px;
+  background: #1b2740;
+  color: #fff;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.widget .controls button.on {
+  border-color: #2f7d4f;
+  color: #6ee7a8;
+}
+
+.widget footer {
+  margin-top: auto;
+  font-size: 9px;
+  opacity: 0.5;
+}

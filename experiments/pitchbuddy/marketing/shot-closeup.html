@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="widget.css">
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+    background: #080e18;
+    color: #e8f1ff;
+  }
+  .bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(720px 520px at 26% 46%, #1e4230 0%, #1e423000 72%),
+      radial-gradient(900px 640px at 90% -10%, #1b2b46 0%, #1b2b4600 70%),
+      linear-gradient(170deg, #0c1524 0%, #070c14 100%);
+  }
+  .headline {
+    position: absolute;
+    left: 76px; top: 64px;
+    max-width: 900px;
+  }
+  .headline h1 {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.08;
+    letter-spacing: -1.2px;
+    font-weight: 800;
+  }
+  .headline p {
+    margin: 12px 0 0;
+    font-size: 17px;
+    color: #93a9c6;
+  }
+  .widget-zone {
+    position: absolute;
+    left: 176px; top: 236px;
+    --s: 1.5;
+  }
+  .glow {
+    position: absolute;
+    left: 120px; top: 470px;
+    width: 440px; height: 190px;
+    background: radial-gradient(50% 50%, #2f7d4f55, #2f7d4f00 72%);
+    filter: blur(8px);
+  }
+  .notes {
+    position: absolute;
+    right: 92px; top: 236px;
+    width: 470px;
+    display: flex; flex-direction: column; gap: 30px;
+  }
+  .note { display: flex; gap: 16px; align-items: flex-start; }
+  .note .mark {
+    margin-top: 4px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #6ee7a8;
+    box-shadow: 0 0 0 5px #2f7d4f33;
+    flex: none;
+  }
+  .note h3 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    letter-spacing: -.2px;
+  }
+  .note p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #92a8c5;
+  }
+  .note .kbd {
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    color: #b7f5d0;
+    background: #2f7d4f26;
+    border: 1px solid #2f7d4f66;
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+  .foot {
+    position: absolute;
+    left: 76px; bottom: 46px;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #5e7593;
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="headline">
+    <h1>One widget. 25 minutes. Then a kick.</h1>
+    <p>No account, no dashboard, no settings screen. Just a keeper who waits with you.</p>
+  </div>
+
+  <div class="glow"></div>
+  <div class="widget-zone">
+    <div class="w-scene-wrap">
+      <div class="widget">
+        <header class="titlebar">
+          <span class="grip">•••</span>
+          <button class="icon close">×</button>
+        </header>
+        <div class="scene">
+          <span class="keeper">🧤</span>
+          <span class="ball">⚽</span>
+          <span class="ground"></span>
+        </div>
+        <div class="timer">00:07</div>
+        <div class="tabs">
+          <button class="active">Focus 25</button>
+          <button>Break 5</button>
+        </div>
+        <div class="controls">
+          <button>❚❚</button>
+          <button>↺</button>
+          <button class="on">📌</button>
+        </div>
+        <footer>PitchBuddy · v1.0</footer>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <span class="mark"></span>
+      <div>
+        <h3>Focus 25, break 5</h3>
+        <p>The classic pomodoro, already set up. Two buttons, nothing to configure, nothing to sign into.</p>
+      </div>
+    </div>
+    <div class="note">
+      <span class="mark"></span>
+      <div>
+        <h3>At 00:00, the keeper kicks</h3>
+        <p>A soft chime and a ball flying across the goal. Small reward, real dopamine.</p>
+      </div>
+    </div>
+    <div class="note">
+      <span class="mark"></span>
+      <div>
+        <h3>Pin it over your work</h3>
+        <p><span class="kbd">📌</span> keeps it above every window. Drag it anywhere. It is 232×300 and roughly 4 MB idle.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">PitchBuddy · Windows 10 / 11</div>
+</body>
+</html>
