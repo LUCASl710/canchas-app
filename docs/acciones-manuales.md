@@ -1,26 +1,34 @@
-# PitchBuddy en itch.io — falta 1 paso
+# PitchBuddy en itch.io — PUBLICADO
 
-Estado al 2026-12-13 (actualizado después de publicar todo lo automatizable).
+Estado al 2026-12-13.
 
-## Ya está hecho (verificado en la cuenta)
+**https://lucasl710.itch.io/pitchbuddy** — página pública, se puede comprar (US$ 4.99 o más).
 
-- Proyecto creado: **https://lucasl710.itch.io/pitchbuddy** (id 5603159, hoy en **Draft** con Secret URL).
-- Título, slug, descripción corta y larga, precio mínimo **US$ 4.99**, AI disclosure **No**, etiquetas
-  (`desktop-pet, virtual-pet, cute, cozy, relaxing, pixel-art, minimalist, wholesome`).
-- Portada 630×500 y 2 screenshots subidos y visibles en la página.
-- Instalador subido con **butler** al canal `windows`:
-  `PitchBuddy Setup 1.0.0.exe` (163.6 MiB, build #2701211), marcado como Windows en la página.
-- Email de la cuenta itch.io verificado (era el bloqueo que impedía subir el build).
+## Trámites completados (cuenta LUCASl710)
 
-## Lo único que falta (2 minutos, lo tenés que hacer vos)
+- Términos de Publisher aceptados.
+- **Payout mode:** *Collected by itch.io, paid later* (itch cobra y retiene impuestos; no hay que
+  conectar PayPal ni Stripe para cobrar, se pide el payout desde el dashboard).
+- **Tax interview:** completada. Form **W-8BEN-I**, entidad *Individual*, país **AR**,
+  dirección en San Miguel de Tucumán, CUIT cargado como foreign TIN.
+  Estado: **On File**. itch.io avisa: *"your account is ready to accept payments"*.
+- Visibilidad: **Published**.
 
-1. Conectar PayPal en **https://itch.io/user/settings/seller**
-   (aceptar los términos de Publisher + "Connect PayPal").
-   Sin esto itch.io no deja comprar ni descargar: *"You don't have payment configured"*.
-2. Avisarme y yo paso la página de **Draft → Published**.
-   (También podés hacerlo vos: Edit game → Visibility → Public → Save.)
+## Datos del proyecto
 
-No hace falta subir nada más ni tocar archivos: el build ya está en itch.io.
+- id `5603159`, slug `pitchbuddy`.
+- Precio mínimo **US$ 4.99**, AI disclosure **No**, 8 tags.
+- Portada 630×500 y 2 screenshots.
+- Build `windows` #2701211 subido con butler:
+  `PitchBuddy Setup 1.0.0.exe` (163.6 MiB, sin firmar → SmartScreen puede avisar).
+
+## Impuestos (para tener en cuenta)
+
+- La entrevista clasificó el ingreso como **Royalty - Copyright** y aplica retención del **30%**
+  sobre lo que se cobre. Es la clasificación que itch.io fija según su contrato; no se puede
+  cambiar desde el formulario.
+- Si en el futuro conviene revisarlo, se puede escribir a soporte de itch.io o de Tax Identity.
+  No bloquea vender ni cobrar.
 
 ## Seguimiento de ventas
 
