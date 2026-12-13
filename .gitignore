@@ -1,4 +1,4 @@
-# Dependencias
+﻿# Dependencias
 node_modules/
 
 # Secretos y configuración local (NUNCA subir)
@@ -30,6 +30,8 @@ Thumbs.db
 # Seguimiento comercial (local, no se publica)
 docs/leads.csv
 docs/seguimiento-2026-12-07.md
+docs/seguimiento-2026-12-13.md
+docs/seguimiento-*.md
 docs/cola-followups.md
 docs/cola-followups-email.md
 docs/cola-emails.md

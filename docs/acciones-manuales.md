@@ -1,45 +1,30 @@
-# PitchBuddy en itch.io — lo que falta (3 clicks)
+# PitchBuddy en itch.io — falta 1 paso
 
-Estado al 2026-12-13.
+Estado al 2026-12-13 (actualizado después de publicar todo lo automatizable).
 
-## Ya está listo (no hace falta tocarlo)
+## Ya está hecho (verificado en la cuenta)
 
-- Página creada en itch.io: título, slug (`pitchbuddy` → https://lucas7i.itch.io/pitchbuddy),
-  descripción corta, descripción larga, precio mínimo **US$ 4.99**, AI disclosure **No** y tags
+- Proyecto creado: **https://lucasl710.itch.io/pitchbuddy** (id 5603159, hoy en **Draft** con Secret URL).
+- Título, slug, descripción corta y larga, precio mínimo **US$ 4.99**, AI disclosure **No**, etiquetas
   (`desktop-pet, virtual-pet, cute, cozy, relaxing, pixel-art, minimalist, wholesome`).
-- Instalador compilado y en inglés: `experiments/pitchbuddy/dist/PitchBuddy Setup 1.0.0.exe` (~171 MB).
-- Arte del proyecto en `experiments/pitchbuddy/marketing/`:
-  - `cover-630x500.png` → portada.
-  - `shot-1-desktop-1280x720.png` → screenshot 1 (widget sobre una página de reservas).
-  - `shot-2-closeup-1280x720.png` → screenshot 2 (close-up con detalles).
-  - `icon-512.png` → icono del .exe (ya incrustado en el instalador).
+- Portada 630×500 y 2 screenshots subidos y visibles en la página.
+- Instalador subido con **butler** al canal `windows`:
+  `PitchBuddy Setup 1.0.0.exe` (163.6 MiB, build #2701211), marcado como Windows en la página.
+- Email de la cuenta itch.io verificado (era el bloqueo que impedía subir el build).
 
-## Paso 1 — Conectar PayPal (bloqueante)
+## Lo único que falta (2 minutos, lo tenés que hacer vos)
 
-https://itch.io/user/settings/payment → **Connect PayPal**.
+1. Conectar PayPal en **https://itch.io/user/settings/seller**
+   (aceptar los términos de Publisher + "Connect PayPal").
+   Sin esto itch.io no deja comprar ni descargar: *"You don't have payment configured"*.
+2. Avisarme y yo paso la página de **Draft → Published**.
+   (También podés hacerlo vos: Edit game → Visibility → Public → Save.)
 
-Sin esto itch.io no deja descargar el proyecto porque el precio mínimo es mayor a 0
-(la propia página lo avisa: *"You don't have payment configured"*).
+No hace falta subir nada más ni tocar archivos: el build ya está en itch.io.
 
-## Paso 2 — Subir el instalador
+## Seguimiento de ventas
 
-En la página del proyecto (https://itch.io/game/new, la que quedó abierta):
-
-1. Bloque **Uploads** → **Upload files**.
-2. Elegir `C:\Users\User\Desktop\canchas-app\experiments\pitchbuddy\dist\PitchBuddy Setup 1.0.0.exe`.
-   (Son 171 MB: hay que elegirlo desde el explorador de Windows, no se puede automatizar.)
-3. En el archivo subido, marcar plataforma **Windows** y dejarlo como descarga principal.
-4. Subir también la portada y los 2 screenshots (< 5 MB cada uno).
-
-## Paso 3 — Guardar
-
-- **Save** para dejarlo en borrador (`Draft`) y revisar cómo queda la página.
-- Cuando PayPal esté conectado y el archivo arriba: pasar a **Public**.
-
-## Paso 4 — Seguimiento de ventas (atrasado)
-
-Los follow-ups del 2026-12-09 y 2026-12-12 no se enviaron. Hoy corresponde el cierre:
-
-- 26 leads de formulario: `docs/cola-followups.md`.
-- 10 leads de email: `docs/cola-followups-email.md` (responder en el mismo hilo).
-- Mensaje corto: 2 líneas, link al demo, "reply no and I won't write again".
+- Cierre a los 10 leads de email: **enviado 2026-12-13** en el mismo hilo
+  (`docs/cola-followups-email.md`).
+- Lote nuevo de 4 emails: **enviado 2026-12-13** (ids 122–125 en `docs/leads.csv`).
+- Pendiente: cierre a los 26 leads de formulario (`docs/cola-followups.md`).
